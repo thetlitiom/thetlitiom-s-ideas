@@ -1,0 +1,29 @@
+/.local/
+/build/
+*.apk
+*.aab
+*.apks
+*.idsig
+*.dex
+*.class
+*.zip
+
+# Local signing material and SDK settings
+*.p12
+*.jks
+*.keystore
+*.pem
+*.key
+*.local
+local.properties
+keystore.properties
+.env
+.env.*
+
+# Editors and operating systems
+.gradle/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

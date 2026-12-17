@@ -1,0 +1,39 @@
+name: Android checks
+
+on:
+  push:
+    paths:
+      - '1-Daily-Tasks/**'
+      - '.github/workflows/android.yml'
+  pull_request:
+    paths:
+      - '1-Daily-Tasks/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: 1-Daily-Tasks
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Run scheduler tests
+        shell: pwsh
+        run: ./test.ps1
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Build and verify the APK with a temporary key
+        shell: pwsh
+        run: ./build.ps1
