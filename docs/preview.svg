@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+    viewBox="0 0 920 652" width="920" height="652" role="img" aria-labelledby="title desc">
+  <title id="title">Daily Tasks interface preview</title>
+  <desc id="desc">An illustrated task list with two open tasks and one completed task, alongside the hourly schedule editor set to repeat every three hours from 08:00 to 20:00.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#e7e4ff"/>
+      <stop offset="1" stop-color="#c2b9fa"/>
+    </linearGradient>
+    <linearGradient id="progress" x2="1" y2="1">
+      <stop stop-color="#6256eb"/>
+      <stop offset="1" stop-color="#4639bb"/>
+    </linearGradient>
+    <g id="task">
+      <rect width="352" height="69" rx="18" fill="white"/>
+      <g stroke="#6257db" fill="none" stroke-width="1.5">
+        <circle cx="61" cy="47" r="6"/>
+        <path d="M61 43v4l3 2"/>
+      </g>
+      <g fill="#85849f">
+        <circle cx="318" cy="35" r="2"/><circle cx="325" cy="35" r="2"/><circle cx="332" cy="35" r="2"/>
+      </g>
+    </g>
+    <rect id="box" x="16" y="22" width="25" height="25" rx="8" fill="white" stroke="#aaa9c6" stroke-width="2"/>
+    <path id="star" d="M0-9Q1-1 9 0Q1 1 0 9Q-1 1-9 0Q-1-1 0-9" fill="#ffcf5f"/>
+    <g id="clock">
+      <ellipse cy="55" rx="36" ry="4" fill="#28254d" opacity=".18"/>
+      <use xlink:href="#star" x="-51" y="-22"/>
+      <use xlink:href="#star" x="52" y="20"/>
+      <use xlink:href="#star" transform="translate(38 -48) scale(.65)"/>
+      <g transform="rotate(10)" stroke="#28254d" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-48-30l-8-7M42-36l7-8M47-30l8-3" stroke="#bbb4ff" stroke-width="3"/>
+        <path d="M-17 27l-10 17M17 27l13 13" stroke-width="6"/>
+        <path d="M-40-21a17 15-35 0 1 28-20zM40-21a17 15 35 0 0-28-20z" fill="#ffcd58" stroke-width="3"/>
+        <circle cy="2" r="38" fill="#ffa348" stroke-width="3"/>
+        <circle cy="-1" r="35" fill="#ffcd58" stroke="none"/>
+        <circle r="29" fill="#fff9e8" stroke-width="2.5"/>
+        <path d="M0-24v4M-24 0h3M24 0h-3M0 24v-3" stroke-width="2"/>
+        <path d="M-10-4v5M10-4v5" stroke-width="4"/>
+        <path d="M-6 8q6 9 12 0" fill="none" stroke-width="2.6"/>
+        <g stroke="none" fill="#ff927b"><ellipse cx="-17" cy="6" rx="5" ry="3"/><ellipse cx="17" cy="6" rx="5" ry="3"/></g>
+      </g>
+    </g>
+  </defs>
+  <rect width="920" height="652" rx="24" fill="url(#background)"/>
+  <g fill="none" stroke="white" opacity=".38">
+    <circle cx="820" cy="386" r="353"/><circle cx="820" cy="386" r="380"/>
+    <circle cx="60" cy="614" r="425"/><circle cx="60" cy="614" r="455"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#201e40" font-size="16">
+    <g transform="translate(42 28)">
+      <rect width="392" height="596" rx="30" y="8" fill="#443484" opacity=".12"/>
+      <rect width="392" height="596" rx="30" fill="#f6f6fc"/>
+      <text x="22" y="35" font-size="14" fill="#676781">Thursday, December 17</text>
+      <text x="20" y="72" font-size="31" font-weight="bold">Daily Tasks</text>
+      <rect x="324" y="24" width="48" height="48" rx="16" fill="white"/>
+      <g stroke="#28254d" stroke-width="2.4" fill="white" stroke-linecap="round">
+        <path d="M338 40h20M338 48h20M338 56h20"/>
+        <circle cx="344" cy="40" r="3"/><circle cx="353" cy="48" r="3"/><circle cx="344" cy="56" r="3"/>
+      </g>
+      <rect x="20" y="92" width="352" height="139" rx="24" fill="url(#progress)"/>
+      <use xlink:href="#clock" transform="translate(300 160)"/>
+      <text x="41" y="124" fill="#efefff" font-size="14">Today’s progress</text>
+      <text x="41" y="159" fill="white" font-size="25" font-weight="bold">2 tasks left</text>
+      <rect x="41" y="176" width="186" height="7" rx="3.5" fill="white" opacity=".28"/>
+      <rect x="41" y="176" width="62" height="7" rx="3.5" fill="#ffd26b"/>
+      <text x="41" y="209" fill="#efefff" font-size="14">1 of 3 complete</text>
+      <rect x="20" y="243" width="352" height="40" rx="15" fill="#eeedff"/>
+      <g font-size="14" fill="#5146d8" font-weight="bold">
+        <text x="34" y="268">Overdue alerts every 3 min</text><text x="289" y="268">Settings  ›</text>
+      </g>
+      <text x="20" y="312" font-size="18" font-weight="bold">To do  2</text>
+      <g transform="translate(20 325)">
+        <use xlink:href="#task"/><use xlink:href="#box"/>
+        <text x="54" y="28" font-weight="bold">Water the plants</text>
+        <text x="75" y="52" font-size="14" fill="#676781">09:00  ·  Today only</text>
+      </g>
+      <g transform="translate(20 404)">
+        <use xlink:href="#task"/><use xlink:href="#box"/>
+        <text x="54" y="28" font-weight="bold">Read 10 pages</text>
+        <text x="75" y="52" font-size="14" fill="#676781">20:15  ·  Daily</text>
+      </g>
+      <text x="20" y="501" font-size="18" font-weight="bold">Completed  1</text>
+      <g transform="translate(20 513)">
+        <use xlink:href="#task"/>
+        <rect x="16" y="22" width="25" height="25" rx="8" fill="#5146d8"/>
+        <path d="M22 34l5 5 9-10" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="54" y="28" font-weight="bold" fill="#676781" text-decoration="line-through">Walk for 20 min</text>
+        <text x="75" y="52" font-size="14" fill="#676781">07:30  ·  Daily</text>
+      </g>
+    </g>
+    <g transform="translate(486 28)">
+      <rect width="392" height="596" y="8" rx="30" fill="#443484" opacity=".12"/>
+      <rect width="392" height="596" rx="30" fill="white"/>
+      <text x="20" y="46" font-size="22" font-weight="bold">Custom schedule</text>
+      <circle cx="352" cy="39" r="20" fill="#f6f6fc"/>
+      <path d="M346 33l12 12m0-12l-12 12" stroke="#676781" stroke-width="2.5"/>
+      <g fill="#f6f6fc">
+        <rect x="20" y="73" width="114" height="43" rx="11" fill="#5146d8"/>
+        <rect x="139" y="73" width="114" height="43" rx="11"/>
+        <rect x="258" y="73" width="114" height="43" rx="11"/>
+        <rect x="20" y="122" width="114" height="43" rx="11"/>
+        <rect x="139" y="122" width="114" height="43" rx="11"/>
+        <rect x="258" y="122" width="114" height="43" rx="11"/>
+        <rect x="129" y="182" width="129" height="46" rx="12"/>
+        <rect x="20" y="362" width="352" height="45" rx="13"/>
+        <rect x="20" y="415" width="268" height="45" rx="13"/>
+      </g>
+      <g fill="#eeedff">
+        <rect x="20" y="182" width="46" height="46" rx="14"/>
+        <rect x="326" y="182" width="46" height="46" rx="14"/>
+        <rect x="20" y="281" width="173" height="47" rx="13"/>
+        <rect x="199" y="281" width="173" height="47" rx="13"/>
+        <rect x="294" y="415" width="78" height="45" rx="13"/>
+        <rect x="20" y="475" width="352" height="42" rx="13"/>
+      </g>
+      <g text-anchor="middle" font-size="15" font-weight="bold">
+        <text x="77" y="100" fill="white">Hours</text><text x="196" y="100">Days</text><text x="315" y="100">Weeks</text>
+        <text x="77" y="149">Months</text><text x="196" y="149">Cycle</text><text x="315" y="149">Dates</text>
+        <text x="97" y="210">Every</text><text x="292" y="210">hours</text>
+        <g fill="#5146d8" font-size="21">
+          <text x="43" y="212">−</text><text x="193" y="212">3</text><text x="349" y="212">+</text>
+        </g>
+        <text x="106" y="310" fill="#5146d8">From  08:00  ›</text>
+        <text x="285" y="310" fill="#5146d8">Until  20:00  ›</text>
+        <text x="196" y="390">Start   Dec 17   ›</text>
+        <text x="154" y="443">End   No end date   ›</text><text x="333" y="443" fill="#5146d8">Reset</text>
+        <rect x="20" y="528" width="352" height="49" rx="16" fill="#5146d8"/>
+        <text x="196" y="559" fill="white" font-size="17">Use schedule</text>
+      </g>
+      <text x="20" y="260">Limit to a daily window</text>
+      <rect x="330" y="247" width="39" height="15" rx="8" fill="#c2b9fa"/>
+      <circle cx="360" cy="254" r="11" fill="#5146d8"/>
+      <text x="20" y="349" font-size="13" fill="#676781">Reminders restart at the same time each day.</text>
+      <text x="34" y="501" font-size="15" fill="#5146d8">Coming up  08:00, 11:00, 14:00</text>
+    </g>
+  </g>
+</svg>
