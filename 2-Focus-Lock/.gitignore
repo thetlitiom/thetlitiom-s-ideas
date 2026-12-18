@@ -1,0 +1,5 @@
+.local/
+build/
+*.p12
+*.jks
+*.apk
