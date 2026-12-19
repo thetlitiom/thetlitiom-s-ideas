@@ -8,15 +8,21 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.PowerManager;
+import android.os.SystemClock;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Toast;
 
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 
 public final class GuardService extends AccessibilityService {
@@ -27,6 +33,8 @@ public final class GuardService extends AccessibilityService {
         @Override public void onReceive(Context c, Intent event) { configure(); }
     };
     private SharedPreferences prefs;
+    private SharedPreferences recoveryFlags;
+    private final Map<String, ChromeRecovery> recoveries = new HashMap<>();
     private Set<String> browsers;
     private boolean busy, registered;
     private String pending;
@@ -39,6 +47,18 @@ public final class GuardService extends AccessibilityService {
 
     @Override protected void onServiceConnected() {
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        recoveryFlags = getSharedPreferences("chrome_recovery", MODE_PRIVATE);
+        // v1.1 could already have left Chrome trapped before this update was installed.
+        if (!recoveryFlags.contains("initialized")) {
+            try {
+                PackageInfo app = getPackageManager().getPackageInfo(getPackageName(), 0);
+                SharedPreferences.Editor flags = recoveryFlags.edit().putBoolean("initialized", true);
+                if (app.lastUpdateTime > app.firstInstallTime) {
+                    for (String id : Rules.PIXIV.packages) flags.putBoolean(id, true);
+                }
+                flags.apply();
+            } catch (PackageManager.NameNotFoundException ignored) { }
+        }
         prefs.registerOnSharedPreferenceChangeListener(changes);
         if (!registered) {
             IntentFilter filter = new IntentFilter(Intent.ACTION_PACKAGE_ADDED);
@@ -56,27 +76,43 @@ public final class GuardService extends AccessibilityService {
         return rule != null && !prefs.getBoolean(PAUSED, false) && prefs.getBoolean(rule.name(), true);
     }
 
+    private Rules activeRule(String id) {
+        Rules rule = Rules.route(id, browsers, enabled(Rules.BROWSER), enabled(Rules.PIXIV));
+        return enabled(rule) ? rule : null;
+    }
+
     private void configure() {
         browsers = BrowserFinder.find(getPackageManager());
         Set<String> ids = new HashSet<>();
         for (Rules rule : Rules.values()) {
             if (enabled(rule)) ids.addAll(rule.packages);
         }
-        if (enabled(Rules.BROWSER)) ids.addAll(browsers);
+        if (enabled(Rules.BROWSER) || enabled(Rules.PIXIV)) {
+            ids.addAll(Rules.BROWSER.packages);
+            ids.addAll(browsers);
+        }
         // An empty filter would subscribe to every package.
         if (ids.isEmpty()) ids.add(getPackageName());
         AccessibilityServiceInfo info = getServiceInfo();
         if (info == null) return;
         info.packageNames = ids.toArray(new String[0]);
+        int addressEvents = AccessibilityEvent.TYPE_VIEW_FOCUSED | AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED;
+        if (enabled(Rules.PIXIV)) info.eventTypes |= addressEvents;
+        else info.eventTypes &= ~addressEvents;
         setServiceInfo(info);
     }
 
     @Override public void onAccessibilityEvent(AccessibilityEvent event) {
         if (busy || browsers == null || event.getPackageName() == null) return;
         String id = event.getPackageName().toString();
-        Rules rule = Rules.identify(id, browsers);
-        if (!enabled(rule)) return;
+        Rules rule = activeRule(id);
+        if (rule == null) return;
         int type = event.getEventType();
+        if (rule == Rules.PIXIV) {
+            schedule(id);
+            return;
+        }
+        if (type == AccessibilityEvent.TYPE_VIEW_FOCUSED || type == AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED) return;
         if (rule == Rules.QQ && type == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
             String cls = String.valueOf(event.getClassName()).toLowerCase(Locale.ROOT);
             if (cls.contains("qzone") || cls.contains("qqspace")) spaceWindow = event.getWindowId();
@@ -104,10 +140,23 @@ public final class GuardService extends AccessibilityService {
                 && !getSystemService(KeyguardManager.class).isKeyguardLocked();
     }
 
+    private ChromeRecovery.Action chromeAction(String id, ChromeRecovery.Page page) {
+        ChromeRecovery state = recoveries.get(id);
+        if (state == null) {
+            state = new ChromeRecovery(recoveryFlags.getBoolean(id, false));
+            recoveries.put(id, state);
+        }
+        boolean before = state.pending();
+        ChromeRecovery.Action action = state.observe(page, SystemClock.elapsedRealtime());
+        if (state.pending() != before) recoveryFlags.edit().putBoolean(id, state.pending()).apply();
+        return action;
+    }
+
     private void inspect(String id, boolean clicked, boolean retry) {
-        Rules rule = Rules.identify(id, browsers);
-        if (busy || !enabled(rule) || !unlocked()) return;
+        Rules rule = activeRule(id);
+        if (busy || rule == null || !unlocked()) return;
         AccessibilityNodeInfo root = getRootInActiveWindow();
+        boolean switched = false;
         try {
             // Ignore delayed events from background windows and notifications.
             if (root == null || !id.contentEquals(String.valueOf(root.getPackageName()))) {
@@ -118,14 +167,29 @@ public final class GuardService extends AccessibilityService {
                 if (retry) schedule(id);
                 return;
             }
+            if (rule == Rules.PIXIV) {
+                ChromeRecovery.Page page = PixivPage.read(root, id);
+                if (Rules.isChrome(id)) {
+                    ChromeRecovery.Action action = chromeAction(id, page);
+                    if (action == ChromeRecovery.Action.NONE) return;
+                    switched = PixivPage.openTabs(root, id);
+                    if (action == ChromeRecovery.Action.RECOVER) {
+                        Toast.makeText(this, "请切换或关闭 Pixiv 标签，最多保留 15 秒操作时间",
+                                Toast.LENGTH_LONG).show();
+                        // Recheck even if the restored page emits no further events.
+                        main.postDelayed(() -> inspect(id, false, false), ChromeRecovery.GRACE_MS);
+                        return;
+                    }
+                } else if (page != ChromeRecovery.Page.PIXIV) return;
+            }
         } finally {
             if (root != null) root.recycle();
         }
         busy = true;
         main.removeCallbacks(check);
         pending = null;
-        // Leave the QQ feed first so reopening QQ can return to the previous page.
-        if (rule == Rules.QQ) performGlobalAction(GLOBAL_ACTION_BACK);
+        // Leave a matched page before going home so it is less likely to reopen immediately.
+        if (!switched && rule.leavePageFirst()) performGlobalAction(GLOBAL_ACTION_BACK);
         main.postDelayed(() -> {
             if (!enabled(rule) || !unlocked()) { busy = false; return; }
             performGlobalAction(GLOBAL_ACTION_HOME);
@@ -133,7 +197,7 @@ public final class GuardService extends AccessibilityService {
                 if (enabled(rule) && unlocked()) performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN);
                 busy = false;
             }, 260);
-        }, rule == Rules.QQ ? 160 : 0);
+        }, switched ? 400 : rule.leavePageFirst() ? 160 : 0);
     }
 
     @Override public void onInterrupt() { cancel(); }

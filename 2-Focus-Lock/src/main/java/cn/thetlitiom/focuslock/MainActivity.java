@@ -68,8 +68,8 @@ public final class MainActivity extends Activity {
         LinearLayout card = column();
         card.setBackground(round(Color.WHITE, 22));
         card.setClipToOutline(true);
-        int[] icons = {R.drawable.video, R.drawable.globe, R.drawable.book, R.drawable.chat};
-        int[] colors = {0xffffedf4, 0xffeaf2ff, 0xfffff0e6, 0xfff1edff};
+        int[] icons = {R.drawable.video, R.drawable.globe, R.drawable.book, R.drawable.chat, R.drawable.art};
+        int[] colors = {0xffffedf4, 0xffeaf2ff, 0xfffff0e6, 0xfff1edff, 0xffe3f6fb};
         for (Rules rule : Rules.values()) {
             int i = rule.ordinal();
             if (i > 0) {
@@ -200,8 +200,9 @@ public final class MainActivity extends Activity {
     private void help() {
         new AlertDialog.Builder(this).setTitle("使用专注锁")
                 .setMessage("在系统无障碍设置中找到“专注锁”，开启服务并确认授权。部分手机会将它列在“已下载的应用”中。\n\n"
-                        + "服务核对前台应用，在 QQ 中识别“空友爱看”的页面标记。命中后返回桌面并锁屏，应用可能仍在后台运行。\n\n"
-                        + "识别在本机完成，不联网，不保存页面内容。可在首页暂停，或在系统设置中关闭服务。")
+                        + "服务根据开关核对前台应用、QQ 的“空友爱看”和浏览器地址栏。Pixiv 网页规则也适用于 Chrome，仅匹配 pixiv.net 和子域名。\n\n"
+                        + "Chrome 命中后先尝试打开标签页列表，其他网页和 QQ 页面先尝试返回，再回到桌面并锁屏。若 Chrome 恢复了被拦截的网页，会留出最多 15 秒让你切换或关闭标签。\n\n"
+                        + "识别在本机完成，不联网，不保存网址或页面内容。可在首页暂停，或在系统设置中关闭服务。")
                 .setNegativeButton("关闭", null)
                 .setPositiveButton("前往设置", (dialog, which) -> {
                     try { startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)); }
@@ -219,7 +220,7 @@ public final class MainActivity extends Activity {
         Collections.sort(names);
         String list = names.isEmpty() ? "暂未发现其他浏览器" : String.join("\n\n", names);
         new AlertDialog.Builder(this).setTitle("系统识别的非 Chrome 浏览器")
-                .setMessage(list + "\n\n另按常见浏览器包名补充拦截。Chrome 正式版、Beta、Dev 和 Canary 均放行。")
+                .setMessage(list + "\n\n另按常见浏览器包名补充拦截。Chrome 正式版、Beta、Dev 和 Canary 只受 Pixiv 网页规则限制。")
                 .setPositiveButton("知道了", null).show();
     }
 

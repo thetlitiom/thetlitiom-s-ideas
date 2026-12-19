@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">专注锁</string>
-    <string name="service_description">根据你启用的规则识别前台应用，在 QQ 中检查“空友爱看”的页面标记。命中后自动返回桌面并锁屏。仅在本机判断，不保存页面内容，不联网。随时可在此关闭。</string>
+    <string name="service_description">按启用的规则识别前台应用、QQ“空友爱看”和浏览器地址栏中的 Pixiv 域名。命中后自动返回桌面并锁屏。仅在本机判断，不保存网址或页面内容，不联网。随时可在此关闭。</string>
     <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:fontFamily">sans</item>
         <item name="android:colorAccent">#087B68</item>

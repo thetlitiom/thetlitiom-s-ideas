@@ -3,12 +3,13 @@ package cn.thetlitiom.focuslock;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 enum Rules {
     BILI("哔哩哔哩", "打开应用时拦截",
             "tv.danmaku.bili", "com.bilibili.app.in", "com.bilibili.app.blue",
             "tv.danmaku.bilibilihd", "com.bstar.intl"),
-    BROWSER("浏览器", "允许使用 Chrome",
+    BROWSER("浏览器", "拦截 Chrome 以外的浏览器",
             "com.android.browser", "com.sec.android.app.sbrowser", "com.sec.android.app.sbrowser.beta",
             "com.huawei.browser", "com.hihonor.browser", "com.heytap.browser", "com.coloros.browser",
             "com.vivo.browser", "com.mi.globalbrowser", "com.meizu.flyme.browser",
@@ -17,7 +18,9 @@ enum Rules {
             "com.brave.browser", "com.opera.browser", "com.opera.mini.native", "com.vivaldi.browser",
             "mark.via", "mark.via.gp", "com.lemurbrowser.exts", "com.kiwibrowser.browser"),
     NOVEL("番茄免费小说", "打开应用时拦截", "com.dragon.read"),
-    QQ("QQ · 空友爱看", "仅拦截空间里的该页面", "com.tencent.mobileqq");
+    QQ("QQ · 空友爱看", "仅拦截空间里的该页面", "com.tencent.mobileqq"),
+    PIXIV("Pixiv 网页", "包括 Chrome 中的 pixiv.net",
+            "com.android.chrome", "com.chrome.beta", "com.chrome.dev", "com.chrome.canary");
 
     final String title, detail;
     final Set<String> packages;
@@ -29,8 +32,7 @@ enum Rules {
     }
 
     static boolean isChrome(String id) {
-        return "com.android.chrome".equals(id) || "com.chrome.beta".equals(id)
-                || "com.chrome.dev".equals(id) || "com.chrome.canary".equals(id);
+        return PIXIV.packages.contains(id);
     }
 
     static Rules identify(String id, Set<String> discovered) {
@@ -41,6 +43,28 @@ enum Rules {
         if (NOVEL.packages.contains(id)) return NOVEL;
         return BROWSER.packages.contains(id) || discovered.contains(id) ? BROWSER : null;
     }
+
+    static Rules route(String id, Set<String> discovered, boolean blockBrowsers, boolean blockPixiv) {
+        Rules rule = identify(id, discovered);
+        // The whole-browser rule still applies to non-Chrome apps when enabled.
+        if (rule == BROWSER && blockBrowsers) return BROWSER;
+        if (isChrome(id) || rule == BROWSER) return blockPixiv ? PIXIV : null;
+        return rule;
+    }
+
+    // Chrome may hide the scheme. Anchor at the authority, never search a path or query.
+    private static final Pattern PIXIV_HOST = Pattern.compile(
+            "\\A[\\s\\u200e\\u200f\\u2066-\\u2069]*(?:https?://)?"
+            + "(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)*pixiv\\.net\\.?"
+            + "(?::[0-9]{1,5})?[\\u200e\\u200f\\u2069]*(?:[/?#]|\\s*\\z)",
+            Pattern.CASE_INSENSITIVE);
+
+    static boolean pixivAddress(CharSequence value) {
+        return value != null && PIXIV_HOST.matcher(value)
+                .region(0, Math.min(value.length(), 320)).useAnchoringBounds(false).lookingAt();
+    }
+
+    boolean leavePageFirst() { return this == QQ || this == PIXIV; }
 
     static boolean targetLabel(CharSequence value) {
         if (value == null || value.length() > 32) return false;
