@@ -1,0 +1,14 @@
+/build/
+/dist/
+*.user
+*.suo
+.vs/
+*.csv
+**/LastSearch/
+**/SavedWebView/
+**/WebView/
+**/remember-login.txt
+**/result-order.txt
+**/test-*/
+**/live-*/
+**/remember-test-*/
