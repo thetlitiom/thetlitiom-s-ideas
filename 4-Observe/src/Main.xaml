@@ -1,0 +1,254 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="页迹 · 窗口使用记录" Width="1120" Height="776" MinWidth="910" MinHeight="620" WindowStartupLocation="CenterScreen" Background="#F4F7FA" Foreground="#18293D" FontFamily="Microsoft YaHei UI" FontSize="14" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+ <Window.Resources>
+   <SolidColorBrush x:Key="Gray" Color="#65768B"/>
+   <SolidColorBrush x:Key="Teal" Color="#007C72"/>
+   <Style TargetType="Button">
+    <Setter Property="Padding" Value="13,0"/><Setter Property="Height" Value="34"/><Setter Property="Foreground" Value="#32485B"/>
+    <Setter Property="BorderBrush" Value="#DCE4EA"/><Setter Property="Background" Value="White"/><Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+     <Grid><Border CornerRadius="7" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1"/>
+     <Border Name="over" CornerRadius="7"/>
+     <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/></Grid>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="over" Property="Background" Value="#12088880"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="over" Property="Background" Value="#23073040"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".4"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+   </Style>
+   <Style TargetType="TextBox">
+    <Setter Property="Height" Value="32"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Padding" Value="6,0"/><Setter Property="Background" Value="#FAFBFD"/><Setter Property="Foreground" Value="#233A50"/>
+    <Setter Property="BorderBrush" Value="#DDE5ED"/><Setter Property="SelectionBrush" Value="#128779"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox">
+     <Border CornerRadius="6" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
+      <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/>
+     </Border>
+     <ControlTemplate.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="BorderBrush" Value="#009B8D"/></Trigger></ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+   </Style>
+   <Style x:Key="Small" TargetType="TextBlock"><Setter Property="FontSize" Value="13"/><Setter Property="Foreground" Value="{StaticResource Gray}"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+   <Style x:Key="Number" TargetType="TextBlock"><Setter Property="FontFamily" Value="Segoe UI Semibold, Microsoft YaHei UI"/><Setter Property="FontSize" Value="26"/><Setter Property="Margin" Value="0,3,0,0"/><Setter Property="TextTrimming" Value="CharacterEllipsis"/></Style>
+   <Style x:Key="Card" TargetType="Border"><Setter Property="BorderThickness" Value="1"/><Setter Property="BorderBrush" Value="#E0E7ED"/><Setter Property="CornerRadius" Value="13"/><Setter Property="Background" Value="White"/></Style>
+   <Style x:Key="IconBtn" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="Padding" Value="0"/><Setter Property="Width" Value="34"/></Style>
+   <Style x:Key="Tab" TargetType="RadioButton">
+    <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#67788A"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+     <Border Name="tab" Height="32" CornerRadius="6" Padding="12,0"><ContentPresenter VerticalAlignment="Center"/></Border>
+     <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="tab" Property="Background" Value="#F1F5F8"/></Trigger>
+     <Trigger Property="IsChecked" Value="True"><Setter Property="Foreground" Value="#007568"/><Setter Property="FontWeight" Value="SemiBold"/><Setter TargetName="tab" Property="Background" Value="#DFF5F0"/></Trigger>
+     </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+   </Style>
+ </Window.Resources>
+ <DockPanel Background="#F4F7FA">
+  <Border DockPanel.Dock="Top" Background="White" BorderBrush="#DDE6EB" BorderThickness="0,0,0,1" Padding="26,0" Height="70">
+   <DockPanel>
+    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+     <Border Name="Pill" CornerRadius="13" Background="#F0F3F6" Height="28" Margin="0,0,14,0" Padding="11,0">
+      <StackPanel Orientation="Horizontal"><Ellipse Width="7" Height="7" Fill="#8997A6" Name="Dot"/><TextBlock Name="State" Style="{StaticResource Small}" Text="未开始" Margin="6,0,0,0"/></StackPanel>
+     </Border>
+     <Button Name="Toggle" Background="#007C72" Foreground="White" BorderBrush="#007C72" Height="38" Width="124" FontWeight="SemiBold">
+      <StackPanel Orientation="Horizontal"><TextBlock Name="ToggleIcon" FontFamily="Segoe MDL2 Assets" Text="&#xE768;" VerticalAlignment="Center" Margin="0,1,7,0"/><TextBlock Name="ToggleText" Text="开始记录"/></StackPanel>
+     </Button>
+     <Button Name="Settings" Style="{StaticResource IconBtn}" FontSize="18" Width="38" Height="38" Margin="12,0,0,0" Content="&#xE713;" ToolTip="启动后自动记录、开机自启动、空闲设置与数据管理"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal">
+     <Border Width="36" Height="36" Background="{StaticResource Teal}" CornerRadius="10">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+       <Rectangle RadiusX="2" RadiusY="2" Fill="#8AE7D0" Height="12" Width="4" Margin="0,6,0,0"/>
+       <Rectangle RadiusX="2" RadiusY="2" Fill="White" Height="22" Width="4" Margin="3,0"/>
+       <Rectangle RadiusX="2" RadiusY="2" Fill="#BAF9EB" Height="13" Width="4" Margin="0,0,0,5"/>
+      </StackPanel>
+     </Border>
+     <TextBlock Text="页迹" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" Margin="11,0,0,0"/>
+     <Rectangle Fill="#E1E6EB" Width="1" Height="18" Margin="16,0"/>
+     <RadioButton Name="HistoryTab" GroupName="View" IsChecked="True" Style="{StaticResource Tab}" Content="窗口记录"/>
+     <RadioButton Name="UsageTab" GroupName="View" Style="{StaticResource Tab}" Margin="6,0,0,0" Content="使用概览"/>
+    </StackPanel>
+   </DockPanel>
+  </Border>
+  <Grid Margin="26,0">
+   <Grid.RowDefinitions><RowDefinition Height="68"/><RowDefinition Height="213"/><RowDefinition Height="16"/><RowDefinition/><RowDefinition Height="36"/></Grid.RowDefinitions>
+   <DockPanel Background="#F4F7FA">
+    <Button Name="Export" DockPanel.Dock="Right" ToolTip="导出筛选后的逐段记录">
+     <StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE896;" Margin="0,0,7,0" VerticalAlignment="Center"/><TextBlock Text="导出 CSV"/></StackPanel>
+    </Button>
+    <StackPanel Name="ScopeButtons" DockPanel.Dock="Right" Orientation="Horizontal" Visibility="Collapsed" Margin="0,0,15,0" VerticalAlignment="Center">
+     <RadioButton Name="ByDay" GroupName="Scale" Content="按日" Style="{StaticResource Tab}" IsChecked="True"/>
+     <RadioButton Name="ByMonth" GroupName="Scale" Content="按月" Style="{StaticResource Tab}" Margin="4,0"/>
+     <RadioButton Name="ByYear" GroupName="Scale" Content="按年" Style="{StaticResource Tab}"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal">
+     <Button Name="Prev" Style="{StaticResource IconBtn}" Content="&#xE76B;" ToolTip="前一天"/>
+     <Button Name="DateBtn" Margin="6,0" FontWeight="SemiBold" FontSize="15">
+      <StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE787;" Margin="0,0,8,0" VerticalAlignment="Center"/><TextBlock Name="DateLabel"/></StackPanel>
+     </Button>
+     <Button Name="Next" Style="{StaticResource IconBtn}" Content="&#xE76C;" ToolTip="后一天"/>
+     <Button Name="Today" Content="今天" Margin="10,0,0,0"/>
+     <TextBlock Name="DayInfo" Style="{StaticResource Small}" Margin="12,0,0,0"/>
+     <Popup Name="DatePopup" StaysOpen="False" Placement="Bottom" PlacementTarget="{Binding ElementName=DateBtn}">
+       <Calendar Name="Picker" Background="White" FirstDayOfWeek="Monday"/>
+     </Popup>
+    </StackPanel>
+   </DockPanel>
+   <Border Name="HistoryChart" Grid.Row="1" Style="{StaticResource Card}" Padding="22,15,22,11">
+    <Grid>
+     <Grid.RowDefinitions><RowDefinition Height="65"/><RowDefinition Height="*"/><RowDefinition Height="28"/></Grid.RowDefinitions>
+     <UniformGrid Columns="4">
+      <StackPanel><TextBlock Style="{StaticResource Small}" Text="活跃时长"/><TextBlock Name="Total" Style="{StaticResource Number}" Foreground="{StaticResource Teal}"/></StackPanel>
+      <StackPanel><TextBlock Style="{StaticResource Small}" Text="不同窗口标题"/><TextBlock Name="Pages" Style="{StaticResource Number}"/></StackPanel>
+      <StackPanel Margin="0,0,16,0"><TextBlock Style="{StaticResource Small}" Text="最常用应用"/><TextBlock Name="TopApp" Style="{StaticResource Number}"/></StackPanel>
+      <StackPanel><TextBlock Style="{StaticResource Small}" Text="空闲时长"/><TextBlock Name="Idle" Style="{StaticResource Number}"/></StackPanel>
+     </UniformGrid>
+     <UniformGrid Name="Hours" Columns="24" Grid.Row="1"/>
+     <DockPanel Grid.Row="2" Margin="0,3,0,0">
+      <TextBlock Name="ChartHint" Text="全天分布 · 点击小时筛选" DockPanel.Dock="Right" Style="{StaticResource Small}" FontSize="12"/>
+      <StackPanel Name="Legend" Orientation="Horizontal" ClipToBounds="True"/>
+     </DockPanel>
+    </Grid>
+   </Border>
+   <Border Name="HistoryRows" Grid.Row="3" Style="{StaticResource Card}">
+    <Grid>
+     <Grid.RowDefinitions><RowDefinition Height="61"/><RowDefinition Height="34"/><RowDefinition/></Grid.RowDefinitions>
+     <DockPanel Margin="16,0">
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+       <TextBox Name="FromBox" Text="00:00" Width="60" MaxLength="5" TextAlignment="Center" ToolTip="开始时间，格式 HH:mm"/>
+       <TextBlock Text=" – " Style="{StaticResource Small}"/>
+       <TextBox Name="ToBox" Text="24:00" Width="60" MaxLength="5" TextAlignment="Center" ToolTip="结束时间，格式 HH:mm"/>
+       <Button Name="Apply" Content="筛选" Margin="6,0,0,0" Height="32" Padding="10,0" Foreground="{StaticResource Teal}"/>
+       <Button Name="Reset" Content="重置" Height="32" Padding="10,0" Margin="6,0,12,0"/>
+       <Grid Width="186">
+        <TextBox Name="Search" Padding="30,0,22,0"/>
+        <TextBlock Name="Hint" Margin="31,0,0,0" Style="{StaticResource Small}" Text="搜索应用或标题" IsHitTestVisible="False"/>
+        <TextBlock FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Foreground="#71879A" Margin="10,0,0,0" Text="&#xE721;" IsHitTestVisible="False"/>
+        <Button Name="ClearSearch" Style="{StaticResource IconBtn}" Height="23" Width="20" FontSize="11" HorizontalAlignment="Right" BorderBrush="Transparent" Background="Transparent" Content="&#xE711;" Margin="0,0,3,0" Visibility="Collapsed" ToolTip="清除搜索"/>
+       </Grid>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><RadioButton Name="Timeline" Content="时间线" IsChecked="True" Style="{StaticResource Tab}"/><RadioButton Name="Summary" Content="按标题汇总" Style="{StaticResource Tab}" Margin="3,0,0,0"/><TextBlock Name="Count" Style="{StaticResource Small}" Margin="9,0,0,0"/></StackPanel>
+     </DockPanel>
+     <Border Grid.Row="1" Background="#F5F8FA">
+      <Grid Margin="24,0,40,0">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="194"/><ColumnDefinition Width="157"/><ColumnDefinition/><ColumnDefinition Width="94"/></Grid.ColumnDefinitions>
+       <TextBlock Style="{StaticResource Small}" Name="ColumnOne" Text="起止时间  ↓"/>
+       <TextBlock Style="{StaticResource Small}" Grid.Column="1" Text="应用"/>
+       <TextBlock Style="{StaticResource Small}" Grid.Column="2" Text="窗口 / 标签页标题"/>
+       <TextBlock Style="{StaticResource Small}" Grid.Column="3" Name="ColumnLast" HorizontalAlignment="Right" Text="停留时长"/>
+      </Grid>
+     </Border>
+     <ListBox Name="Rows" Grid.Row="2" BorderThickness="0" Padding="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible" VirtualizingPanel.VirtualizationMode="Recycling" HorizontalContentAlignment="Stretch">
+      <ListBox.ItemContainerStyle>
+       <Style TargetType="ListBoxItem"><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+       <Border Name="row" Background="Transparent" BorderBrush="#EEF2F6" BorderThickness="0,0,0,1"><ContentPresenter/></Border>
+       <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="row" Property="Background" Value="#F3F9FA"/></Trigger>
+       <Trigger Property="IsSelected" Value="True"><Setter TargetName="row" Property="Background" Value="#E3F5F1"/></Trigger></ControlTemplate.Triggers>
+       </ControlTemplate></Setter.Value></Setter></Style>
+      </ListBox.ItemContainerStyle>
+      <ListBox.ItemTemplate><DataTemplate>
+       <Grid Margin="24,0,23,0" Height="44" ToolTip="{Binding Tip}" ToolTipService.ShowDuration="30000">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="194"/><ColumnDefinition Width="157"/><ColumnDefinition/><ColumnDefinition Width="94"/></Grid.ColumnDefinitions>
+        <TextBlock Text="{Binding When}" FontFamily="Consolas, Microsoft YaHei UI" FontSize="14" VerticalAlignment="Center" Foreground="#405368"/>
+        <Grid Grid.Column="1" Margin="0,0,18,0"><Ellipse Fill="{Binding Color}" Width="9" Height="9" HorizontalAlignment="Left"/><TextBlock VerticalAlignment="Center" Text="{Binding App}" Margin="17,0,0,0" TextTrimming="CharacterEllipsis"/></Grid>
+        <TextBlock Text="{Binding Title}" Grid.Column="2" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
+        <TextBlock Text="{Binding Duration}" Grid.Column="3" FontFamily="Consolas" FontSize="15" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#264858"/>
+       </Grid>
+      </DataTemplate></ListBox.ItemTemplate>
+     </ListBox>
+     <StackPanel Name="Empty" Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center">
+      <TextBlock Name="EmptyTitle" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+      <TextBlock Name="EmptyBody" Style="{StaticResource Small}" HorizontalAlignment="Center"/>
+     </StackPanel>
+    </Grid>
+   </Border>
+   <ScrollViewer Name="UsagePage" Grid.Row="1" Grid.RowSpan="3" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <Grid Margin="0,0,3,0">
+    <Grid.RowDefinitions><RowDefinition Height="264"/><RowDefinition Height="15"/><RowDefinition/></Grid.RowDefinitions>
+    <Border Style="{StaticResource Card}" Padding="23,16,23,12">
+     <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="63"/><RowDefinition Height="98"/><RowDefinition/></Grid.RowDefinitions>
+      <UniformGrid Columns="4">
+       <StackPanel><TextBlock Style="{StaticResource Small}" Name="TotalLabel" Text="全天活跃时长"/><TextBlock Name="ReportTotal" Style="{StaticResource Number}" Foreground="{StaticResource Teal}"/></StackPanel>
+       <StackPanel><TextBlock Style="{StaticResource Small}" Text="主要软件（款）"/><TextBlock Name="MajorCount" Style="{StaticResource Number}"/></StackPanel>
+       <StackPanel><TextBlock Style="{StaticResource Small}" Text="前三名合计时长"/><TextBlock Name="TopTime" Style="{StaticResource Number}"/></StackPanel>
+       <StackPanel><TextBlock Style="{StaticResource Small}" Text="前三名占活跃时长"/><TextBlock Name="TopPercent" Style="{StaticResource Number}"/></StackPanel>
+      </UniformGrid>
+      <StackPanel Grid.Row="1">
+       <DockPanel Height="24">
+        <TextBlock Name="TrendHint" DockPanel.Dock="Right" Style="{StaticResource Small}" FontSize="12"/>
+        <TextBlock Name="TrendLabel" Style="{StaticResource Small}" FontWeight="SemiBold" Foreground="#36576A"/>
+       </DockPanel>
+       <UniformGrid Name="Trend" Height="64" Columns="24" Margin="0,1,0,9"/>
+      </StackPanel>
+      <Border Grid.Row="2" Background="#EFF8F6" CornerRadius="8" Padding="14,8">
+       <DockPanel>
+        <Button Name="CopyBrief" DockPanel.Dock="Right" Content="复制简报" Margin="15,0,0,0" Foreground="{StaticResource Teal}" BorderBrush="#B5DCD5" Width="94" Height="32"/>
+        <TextBlock Text="简报" Foreground="#00756C" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,14,0"/>
+        <ScrollViewer Name="BriefScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" VerticalContentAlignment="Center">
+         <TextBlock Name="Brief" TextWrapping="Wrap" FontSize="13" VerticalAlignment="Center" LineHeight="19" Foreground="#294952"/>
+        </ScrollViewer>
+       </DockPanel>
+      </Border>
+     </Grid>
+    </Border>
+    <Border Style="{StaticResource Card}" Grid.Row="2" MinHeight="176">
+     <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="54"/><RowDefinition Height="34"/><RowDefinition/></Grid.RowDefinitions>
+      <DockPanel Margin="22,0">
+       <TextBlock DockPanel.Dock="Right" Style="{StaticResource Small}" Name="MajorRule" Text="当天累计使用超过 2 小时"/>
+       <TextBlock FontWeight="SemiBold" Text="主要软件与时长前三名" VerticalAlignment="Center" FontSize="16"/>
+      </DockPanel>
+      <Border Grid.Row="1" Background="#F5F8FA" Padding="22,0">
+       <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="216"/><ColumnDefinition Width="112"/><ColumnDefinition Width="186"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <TextBlock Style="{StaticResource Small}" Name="RankLabel" Text="全天排名与软件"/>
+        <TextBlock Grid.Column="1" Style="{StaticResource Small}" Name="DurationLabel" Text="全天时长  ↓"/>
+        <TextBlock Grid.Column="2" Style="{StaticResource Small}" Text="活跃占比"/>
+        <TextBlock Grid.Column="3" Style="{StaticResource Small}" Name="HourLabel" Text="超过 10 分钟的时段及用时"/>
+       </Grid>
+      </Border>
+       <ItemsControl Grid.Row="2" Name="UsageItems">
+        <ItemsControl.ItemTemplate><DataTemplate>
+         <Border BorderBrush="#ECF0F4" BorderThickness="0,0,0,1" MinHeight="48" Padding="22,5,16,5">
+          <Grid>
+           <Grid.ColumnDefinitions><ColumnDefinition Width="216"/><ColumnDefinition Width="112"/><ColumnDefinition Width="186"/><ColumnDefinition/></Grid.ColumnDefinitions>
+           <DockPanel Margin="0,0,18,0" VerticalAlignment="Center">
+            <Border Background="{Binding RankFill}" Width="25" Height="25" CornerRadius="7" Margin="0,0,10,0">
+             <TextBlock Text="{Binding Rank}" FontWeight="SemiBold" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="{Binding RankText}"/>
+            </Border>
+            <Border DockPanel.Dock="Right" Background="#E3F5F0" CornerRadius="5" Visibility="{Binding Badge}" Padding="6,2" Margin="4,0,0,0" VerticalAlignment="Center">
+             <TextBlock Text="主要" Foreground="#00776B" FontSize="12"/>
+            </Border>
+            <TextBlock Text="{Binding Name}" ToolTip="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" FontWeight="SemiBold"/>
+           </DockPanel>
+           <TextBlock Grid.Column="1" Text="{Binding Span}" FontFamily="Consolas" FontSize="16" Foreground="#203B50" VerticalAlignment="Center"/>
+           <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+            <Border Width="94" Height="8" Background="#ECF1F5" CornerRadius="4">
+             <Border Width="{Binding BarWidth}" HorizontalAlignment="Left" CornerRadius="4" Background="{Binding Tint}"/>
+            </Border>
+            <TextBlock Text="{Binding Share}" Margin="11,0,0,0" Style="{StaticResource Small}" FontFamily="Segoe UI" FontSize="14"/>
+           </StackPanel>
+           <TextBlock Grid.Column="3" Visibility="{Binding NoHour}" Text="无单小时超过 10 分钟" Style="{StaticResource Small}"/>
+           <ItemsControl Grid.Column="3" VerticalAlignment="Center" ItemsSource="{Binding Labels}" ToolTip="{Binding Detail}">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate><DataTemplate>
+             <Border Background="#F1F5F9" Padding="7,3" Margin="0,2,6,2" CornerRadius="5">
+              <TextBlock Text="{Binding}" FontSize="12" Foreground="#425C73"/>
+             </Border>
+            </DataTemplate></ItemsControl.ItemTemplate>
+           </ItemsControl>
+          </Grid>
+         </Border>
+        </DataTemplate></ItemsControl.ItemTemplate>
+       </ItemsControl>
+      <TextBlock Name="ReportEmpty" Grid.Row="2" Text="当天还没有活跃记录" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource Gray}" FontSize="15"/>
+     </Grid>
+    </Border>
+   </Grid>
+   </ScrollViewer>
+   <DockPanel Grid.Row="4"><TextBlock DockPanel.Dock="Right" Style="{StaticResource Small}" FontSize="12" Text="仅存本机   ·   最小化到托盘   ·   关闭即退出"/>
+    <TextBlock Name="Footer" Style="{StaticResource Small}" FontSize="12" TextTrimming="CharacterEllipsis"/>
+   </DockPanel>
+  </Grid>
+ </DockPanel>
+</Window>

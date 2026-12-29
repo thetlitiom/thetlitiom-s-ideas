@@ -1,0 +1,14 @@
+/build/
+*.db
+*.db-*
+*.sqlite*
+*.csv
+*.lnk
+*.pdb
+*.user
+*.suo
+.vs/
+auto-record.txt
+idle.txt
+test-results/
+/dist/
